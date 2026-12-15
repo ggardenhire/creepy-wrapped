@@ -296,6 +296,14 @@ body[data-tier="0"], body[data-tier="1"] { background: var(--teal-dark); }
 .card[data-tier="3"] .slide h2,
 .card[data-tier="4"] .slide h2 { font-weight: 400; letter-spacing: 0; }
 .slide h2 em { font-style: normal; color: var(--accent); }
+
+/* Dark tiers: halo the text in the card color so it stays legible
+   when a pale eye drifts behind it (the b5 blob sits mid-card). */
+.card[data-tier="2"] .slide > *,
+.card[data-tier="3"] .slide > *,
+.card[data-tier="4"] .slide > * {
+  text-shadow: 0 0 2px var(--bg), 0 0 6px var(--bg), 0 0 12px var(--bg), 0 0 18px var(--bg);
+}
 .slide .sub { margin: 0; font-size: 17px; line-height: 1.4; color: var(--ink-soft); max-width: 32ch; }
 
 /* entrance */
