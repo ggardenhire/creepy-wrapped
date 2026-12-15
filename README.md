@@ -1,7 +1,8 @@
-# Unwrapped 2026
+# Unwrapped
 
 A parody "year in review" recap that starts out wholesome and slowly gets
-creepy.
+creepy. The year shown follows the visitor's date: the current year, or the
+previous one during January.
 
 > You made **5 new friends** this year.
 > You tried **4 new restaurants** in March.

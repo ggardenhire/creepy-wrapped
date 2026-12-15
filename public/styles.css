@@ -1,4 +1,4 @@
-/* Unwrapped 2026: a recap that starts sweet and stops being sweet.
+/* Unwrapped: a recap that starts sweet and stops being sweet.
    Palette: teal and navy. The story moves from light teal to navy as it gets creepier. */
 
 :root {
@@ -345,6 +345,11 @@ body[data-tier="0"], body[data-tier="1"] { background: var(--teal-dark); }
 .summary div { display: flex; justify-content: space-between; gap: 12px; font-size: 15px; }
 .summary dt { color: var(--ink-soft); }
 .summary dd { margin: 0; font-weight: 700; color: var(--ink); text-align: right; font-variant-numeric: tabular-nums; }
+/* Bright recap: a light card instead of the dark one. */
+.card[data-tier="0"] .summary {
+  background: var(--surface);
+  box-shadow: inset 0 0 0 2px var(--tinted), 0 10px 30px rgba(8, 45, 52, .08);
+}
 
 /* ---------- Toast ---------- */
 .toast {

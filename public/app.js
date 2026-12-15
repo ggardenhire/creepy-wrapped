@@ -1,5 +1,5 @@
 /*
- * Unwrapped 2026
+ * Unwrapped (the year is filled in from the visitor's date)
  * A year-in-review recap that starts wholesome and gets steadily creepier.
  *
  * Every number is randomly generated from a seed, so each visitor gets a
@@ -81,6 +81,13 @@
   const ALPHA_WORDS = ['rizz', 'sigma', 'aura', 'skibidi', 'bussin', 'delulu'];
   const fmt = (n) => n.toLocaleString('en-US');
   const plural = (n, one, many) => `${fmt(n)} ${n === 1 ? one : many}`;
+
+  // The year being recapped: the current one, or last year during January
+  // (a recap of a year that just started would be empty).
+  const TODAY = new Date();
+  const RECAP_YEAR = TODAY.getMonth() === 0 ? TODAY.getFullYear() - 1 : TODAY.getFullYear();
+  const DAYS_IN_YEAR = new Date(RECAP_YEAR, 1, 29).getMonth() === 1 ? 366 : 365;
+  const BRAND = `Unwrapped ${RECAP_YEAR}`;
 
   // Tier 0: wholesome. The three the brief asked for are always included.
   const T0_FEATURED = [
@@ -244,11 +251,11 @@
 
   // Tier 3: creepy. "Watched every night" is always last in this tier.
   const T3_FEATURED = (r) => {
-    const n = r.int(361, 365);
-    return { kicker: 'Your watchers', big: { n, suffix: '/365' },
+    const n = r.int(DAYS_IN_YEAR - 4, DAYS_IN_YEAR);
+    return { kicker: 'Your watchers', big: { n, suffix: `/${DAYS_IN_YEAR}` },
       title: 'You were watched when you thought you were alone. <em>Once every night.</em>',
-      sub: n === 365 ? 'Perfect attendance.' : `The other ${365 - n} nights, you weren't alone either.`,
-      stat: ['Nights watched', `${n}/365`] };
+      sub: n === DAYS_IN_YEAR ? 'Perfect attendance.' : `The other ${DAYS_IN_YEAR - n} nights, you weren't alone either.`,
+      stat: ['Nights watched', `${n}/${DAYS_IN_YEAR}`] };
   };
   const T3_POOL = [
     (r) => {
@@ -294,14 +301,28 @@
     const t3 = [...r.shuffle(T3_POOL).slice(0, 2), T3_FEATURED]
       .map((f) => ({ ...f(r), tier: 3, glitch: true }));
 
-    // The finale is generated at render time, because it reads the clock.
+    // Comic relief: a sudden snap back to the cheerful look before the recap.
+    const tacos = r.int(38, 412);
+    const tacoSlide = {
+      tier: 0,
+      kicker: 'Anyway!',
+      big: { n: tacos, suffix: '🌮' },
+      title: `You ate <em>${tacos} tacos</em> this year.`,
+      sub: `${r.pick(['You are so fun and cool!', 'You are SO fun and cool. Seriously.',
+        'Wow. You are so fun and cool!'])} 🌮`,
+      stat: ['Tacos eaten', `${fmt(tacos)} 🌮`],
+    };
+
+    // The rest of the finale is generated at render time, because it reads the clock.
     const finale = [
       { tier: 4, live: 'now' },
       { tier: 4, live: 'turn' },
-      { tier: 4, live: 'end' },
+      tacoSlide,
+      { tier: 0, live: 'end' },
     ];
 
-    const stats = [...t0, ...t1.slice(0, 1), ...t2, ...t3].filter((s) => s.stat).map((s) => s.stat);
+    const stats = [...t0, ...t1.slice(0, 1), ...t2, ...t3, tacoSlide]
+      .filter((s) => s.stat).map((s) => s.stat);
     return { slides: [...t0, ...t1, ...t2, ...t3, ...finale], stats };
   }
 
@@ -392,9 +413,9 @@
       };
     }
     return {
-      tier: 4, kicker: 'Unwrapped 2026', end: true,
-      title: `See you next year${name ? `, ${name}` : ''}.`,
-      sub: "We'll be closer.",
+      tier: 0, kicker: `${BRAND} 🎉`, end: true,
+      title: `What a year${name ? `, ${name}` : ''}!`,
+      sub: 'Thanks for spending it with us. Same time next year? 🌮',
     };
   }
 
@@ -474,7 +495,7 @@
     if (isLast) progressEl.lastElementChild.classList.add('done');
     runCountUp();
 
-    document.title = s.tier >= 3 ? 'Unwrapped 2026 👁' : 'Unwrapped 2026';
+    document.title = s.tier >= 3 ? `${BRAND} 👁` : BRAND;
   }
 
   function go(i) {
@@ -549,7 +570,7 @@
     } else if (action === 'copy') {
       try {
         await navigator.clipboard.writeText(location.href);
-        showToast('Link copied. Send it to someone you trust.');
+        showToast('Link copied! Go share the fun. 🎉');
       } catch {
         showToast(location.href, 6000);
       }
@@ -578,7 +599,7 @@
     } else {
       const away = Math.round((Date.now() - hiddenAt) / 1000);
       setPaused(false);
-      document.title = tier >= 3 ? 'Unwrapped 2026 👁' : 'Unwrapped 2026';
+      document.title = tier >= 3 ? `${BRAND} 👁` : BRAND;
       if (tier >= 2 && away >= 2) showToast(`You left for ${plural(away, 'second', 'seconds')}. We waited.`);
       else if (away >= 2) showToast('Welcome back!');
     }
@@ -611,6 +632,10 @@
   }, { passive: true });
   window.addEventListener('pointerdown', (e) => { target = { x: e.clientX, y: e.clientY }; aimEyes(); }, { passive: true });
   setInterval(aimEyes, 500); // keep aim correct while blobs drift
+
+  // Stamp the year onto the static page.
+  document.title = BRAND;
+  $('#brand-year').textContent = RECAP_YEAR;
 
   // A shared link (?seed=...) is a replay, but still let them enter a name first.
   if (new URL(location.href).searchParams.get('seed')) {
