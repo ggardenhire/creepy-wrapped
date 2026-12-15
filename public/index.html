@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Unwrapped 2026</title>
+  <meta name="description" content="Your year, unwrapped. Every stat we collected. Every single one.">
+  <meta name="theme-color" content="#12859B">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2312859B'/%3E%3Cellipse cx='32' cy='32' rx='22' ry='13' fill='%23eaf5f7'/%3E%3Ccircle cx='32' cy='32' r='8' fill='%23082d34'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Special+Elite&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-tier="0">
+  <main class="card" id="card" data-tier="0">
+    <!-- Background blobs. Late in the story they open their eyes. -->
+    <div class="bg" aria-hidden="true">
+      <div class="blob b1"><div class="eye"><div class="pupil"></div></div></div>
+      <div class="blob b2"><div class="eye"><div class="pupil"></div></div></div>
+      <div class="blob b3"><div class="eye"><div class="pupil"></div></div></div>
+      <div class="blob b4"><div class="eye"><div class="pupil"></div></div></div>
+      <div class="blob b5"><div class="eye"><div class="pupil"></div></div></div>
+    </div>
+    <div class="vignette" aria-hidden="true"></div>
+
+    <!-- Intro screen -->
+    <section class="intro" id="intro">
+      <p class="brand">Unwrapped<span>2026</span></p>
+      <h1>Your year,<br>in review.</h1>
+      <p class="lede">We paid close attention this year. Let's look back together.</p>
+      <form id="start-form" autocomplete="off">
+        <label for="name">What should we call you?</label>
+        <input id="name" name="name" type="text" maxlength="24" placeholder="Your first name (optional)">
+        <button type="submit" class="btn primary">Unwrap my year</button>
+      </form>
+      <p class="fine">Tap the right side to skip ahead, the left side to go back, and hold to pause.</p>
+    </section>
+
+    <!-- Story -->
+    <section class="story" id="story" hidden>
+      <div class="progress" id="progress" aria-hidden="true"></div>
+      <div class="slide" id="slide" aria-live="polite"></div>
+      <button class="tap tap-prev" id="tap-prev" aria-label="Previous"></button>
+      <button class="tap tap-next" id="tap-next" aria-label="Next"></button>
+    </section>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
